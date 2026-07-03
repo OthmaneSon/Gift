@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> RANIA ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #4e342e, #8d6e63);
+      color: white;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 30px;
+      animation: fade 0.7s ease;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      max-width: 700px;
+      line-height: 1.8;
+      font-size: 1.2rem;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px;
+      border-radius: 25px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .photo-placeholder {
+      width: 250px;
+      height: 250px;
+      border: 3px dashed white;
+      border-radius: 20px;
+      margin: 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: white;
+      color: #5d4037;
+      font-weight: bold;
+    }
+
+    .photo-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .rotat img {
+      transform: rotate(-90deg);
+    }
+
+    input {
+      padding: 15px;
+      width: 250px;
+      border: none;
+      border-radius: 12px;
+      outline: none;
+      font-size: 1rem;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 15px;
+      background: white;
+      color: #5d4037;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #efebe9;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .gifts {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .gift {
+      width: 150px;
+      height: 150px;
+      background: white;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 4rem;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #5d4037;
+    }
+
+    .gift:hover {
+      transform: translateY(-10px) scale(1.05);
+    }
+
+    .cake {
+      font-size: 8rem;
+      margin: 20px 0;
+    }
+
+    .next-btn {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+    }
+
+    .love-btn {
+      background: #fff;
+      color: #5d4037;
+      font-size: 1.1rem;
+    }
+
+    .poem {
+      margin-top: 20px;
+      white-space: pre-line;
+      font-size: 1.2rem;
+      line-height: 2;
+    }
+
+    @media(max-width:768px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+
+      .photo-placeholder {
+        width: 220px;
+        height: 220px;
+      }
+
+      .gift {
+        width: 120px;
+        height: 120px;
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+
+<body> <!-- PASSWORD PAGE -->
+  <section class="page active" id="page1">
+    <div class="container">
+      <h1>Welcome My Lovee Rania ❤️</h1>
+      <div class="photo-placeholder"><img src="images/file_0000000089dc71f48785c233f17c3c17.png"></div>
+      <h2>Enter The Password</h2> <input type="password" id="password" placeholder="Enter password"> <br> <button
+        onclick="checkPassword()">Open Surprise</button>
+    </div>
+  </section> <!-- READY PAGE -->
+  <section class="page" id="page2">
+    <div class="container">
+      <h1>Are You Ready For The Surprise? 🎁</h1>
+      <div class="buttons"> <button onclick="showPage('page4')">YES ❤️</button> <button onclick="showPage('page3')">NO
+          😒</button> </div>
+    </div>
+  </section> <!-- HOW DARE YOU PAGE -->
+  <section class="page" id="page3">
+    <div class="container">
+      <h1>How Dare You 😤</h1> <button onclick="showPage('page2')">Try Again</button>
+    </div>
+  </section> <!-- GIFTS PAGE -->
+  <section class="page" id="page4">
+    <div class="container">
+      <h1>Choose Your Gift 🎀</h1>
+      <div class="gifts">
+        <div class="gift" onclick="showPage('page6')">📸</div>
+        <div class="gift" onclick="showPage('page5')">💍</div>
+        <div class="gift" onclick="showPage('page7')">❤️</div>
+      </div>
+    </div>
+  </section> <!-- GIFT 1 -->
+  <section class="page" id="page5">
+    <div class="container">
+      <h1>Do You Agree to be my WIFE❤️💍 </h1>
+      <div class="photo-placeholder"> <img src="images/file_0000000061e871f4b5262d61cf1c2889.png"></div>
+      <h2>Of Course YESSSS🤣🤣😘✨</h2> <button class="next-btn" onclick="showPage('page4')">Next</button>
+    </div>
+  </section> <!-- GIFT 2 -->
+  <section class="page" id="page6">
+    <div class="container">
+      <div class="photo-placeholder rotat"> <img src="images/file_00000000eeec71f495e1d8398ae345d9.png"> </div>
+      <h1>For You ❤️</h1>
+      <div class="poem"> From the moment you entered my life, everything became softer, warmer, more beautiful. Your
+        smile feels like peace, your voice feels like home, and your eyes hold a kind of magic I could never explain.
+        I hope your heart stays happy, your dreams
+        become real, and your beautiful soul never loses its light. And if one day you forget how amazing you are, I
+        will remind you again and again. My life and My love and My Everything Rania ❤️ </div> <button class="next-btn"
+        onclick="showPage('page4')">Next</button>
+    </div>
+  </section> <!-- GIFT 3 -->
+  <section class="page" id="page7">
+    <div class="container">
+
+      <h1>How Did You Find My Surprise 😊</h1> <button class="love-btn"> I LOVE YOUR SURPRISE ❤️ </button>
+    </div>
+  </section>
+  <script> const correctPassword = "4112007"; function checkPassword() { const userPassword = document.getElementById("password").value; if (userPassword === correctPassword) { showPage("page2"); } else { alert("Wrong Password ❤️"); } } function showPage(pageId) { const pages = document.querySelectorAll(".page"); pages.forEach(page => { page.classList.remove("active"); }); document.getElementById(pageId).classList.add("active"); } </script>
+</body>
+
+</html>
